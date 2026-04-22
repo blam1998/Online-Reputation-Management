@@ -1,65 +1,57 @@
-import Image from "next/image";
 import styles from "./page.module.css";
 
 export default function Home() {
+  const authConfigured =
+    !!process.env.WORKOS_CLIENT_ID &&
+    !!process.env.WORKOS_API_KEY &&
+    !!process.env.WORKOS_COOKIE_PASSWORD &&
+    !!process.env.NEXT_PUBLIC_WORKOS_REDIRECT_URI;
+
+  const signInUrl = authConfigured
+    ? `/auth/sign-in?${new URLSearchParams({
+        returnTo: "/dashboard",
+      }).toString()}`
+    : undefined;
+
+  const signUpUrl = authConfigured
+    ? `/auth/sign-up?${new URLSearchParams({
+        returnTo: "/onboarding/company",
+        state: JSON.stringify({ intent: "create-company" }),
+      }).toString()}`
+    : undefined;
+
   return (
     <div className={styles.page}>
+      <header className={styles.companyHeader}>
+        <div className={styles.companyHeaderInner}>
+          <div className={styles.brand}>Corgi Reviews</div>
+          {authConfigured ? (
+            <nav className={styles.navigationMenu} aria-label="Company header navigation">
+              <a className={styles.secondary} href={signInUrl}>
+                Sign in
+              </a>
+              <a className={styles.primary} href={signUpUrl}>
+                Create company account
+              </a>
+            </nav>
+          ) : null}
+        </div>
+      </header>
+
       <main className={styles.main}>
-        <Image
-          className={styles.logo}
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
         <div className={styles.intro}>
-          <h1>To get started, edit the page.tsx file.</h1>
+          <p className={styles.eyebrow}>Review platform for teams</p>
+          <h1>Grow your reputation with smart review workflows.</h1>
           <p>
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Learning
-            </a>{" "}
-            center.
+            Corgi Reviews helps your company onboard team members, request customer reviews, and track
+            engagement from one dashboard.
           </p>
         </div>
-        <div className={styles.ctas}>
-          <a
-            className={styles.primary}
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className={styles.logo}
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className={styles.secondary}
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
+        {!authConfigured ? (
+          <p className={styles.note}>
+            Add WorkOS keys in <code>.env</code> to enable sign in and company onboarding.
+          </p>
+        ) : null}
       </main>
     </div>
   );

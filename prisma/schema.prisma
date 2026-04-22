@@ -1,0 +1,80 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Company {
+  id                   String       @id @default(cuid())
+  name                 String
+  slug                 String       @unique
+  workosOrganizationId String?      @unique
+  ownerUserId          String
+  members              Member[]
+  invitations          Invitation[]
+  createdAt            DateTime     @default(now())
+  updatedAt            DateTime     @updatedAt
+
+  @@index([ownerUserId])
+}
+
+model Member {
+  id        String       @id @default(cuid())
+  companyId String
+  userId    String
+  email     String
+  name      String       @default("Unknown User")
+  firstName String?
+  lastName  String?
+  role      CompanyRole  @default(EMPLOYEE)
+  status    MemberStatus @default(ACTIVE)
+  company   Company      @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  createdAt DateTime     @default(now())
+  updatedAt DateTime     @updatedAt
+
+  @@unique([companyId, userId])
+  @@index([companyId, email])
+  @@index([userId])
+}
+
+model Invitation {
+  id              String           @id @default(cuid())
+  companyId       String
+  email           String
+  role            CompanyRole      @default(EMPLOYEE)
+  token           String           @unique
+  invitedByUserId String
+  status          InvitationStatus @default(PENDING)
+  expiresAt       DateTime
+  acceptedAt      DateTime?
+  company         Company          @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  createdAt       DateTime         @default(now())
+  updatedAt       DateTime         @updatedAt
+
+  @@index([companyId, email])
+  @@index([companyId, status])
+  @@index([expiresAt])
+}
+
+enum CompanyRole {
+  OWNER
+  ADMIN
+  MANAGER
+  EMPLOYEE
+}
+
+enum MemberStatus {
+  INVITED
+  ACTIVE
+  SUSPENDED
+}
+
+enum InvitationStatus {
+  PENDING
+  ACCEPTED
+  REVOKED
+  EXPIRED
+}

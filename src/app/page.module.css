@@ -1,33 +1,79 @@
 .page {
-  --background: #fafafa;
-  --foreground: #fff;
-
-  --text-primary: #000;
-  --text-secondary: #666;
-
-  --button-primary-hover: #383838;
+  --background: rgb(245 250 255);
+  --foreground: var(--site-sub-element-bg, rgb(255 255 255));
+  --main-element: var(--site-main-element-bg, rgb(255 235 196));
+  --text-primary: #10203b;
+  --text-secondary: #44546f;
+  --accent: #0e4ac6;
+  --button-primary-hover: #0a3793;
   --button-secondary-hover: #f2f2f2;
-  --button-secondary-border: #ebebeb;
+  --button-secondary-border: var(--site-sub-border, rgb(218 228 240));
+  --main-border: var(--site-border, rgb(214 195 156));
 
   display: flex;
   flex: 1;
   flex-direction: column;
-  align-items: center;
-  justify-content: center;
+  align-items: stretch;
+  justify-content: flex-start;
   font-family: var(--font-geist-sans);
   background-color: var(--background);
 }
 
+.companyHeader {
+  width: 100%;
+  background: var(--main-element);
+  border-bottom: 1px solid var(--main-border);
+}
+
+.companyHeaderInner {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 12px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.navigationMenu {
+  display: flex;
+  flex-direction: row;
+  gap: 12px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
 .main {
   display: flex;
-  flex: 1;
+  flex: 0 1 auto;
   width: 100%;
-  max-width: 800px;
+  max-width: 980px;
   flex-direction: column;
   align-items: flex-start;
-  justify-content: space-between;
+  justify-content: flex-start;
+  gap: 72px;
   background-color: var(--foreground);
-  padding: 120px 60px;
+  margin: 32px auto;
+  padding: 56px 60px;
+  border: 1px solid var(--button-secondary-border);
+  box-shadow: 0 20px 40px rgb(18 40 75 / 8%);
+}
+
+.brand {
+  font-size: 34px;
+  font-weight: 700;
+  letter-spacing: -1px;
+  color: var(--text-primary);
+}
+
+.eyebrow {
+  margin: 0;
+  font-size: 14px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-weight: 600;
+  color: var(--accent);
 }
 
 .intro {
@@ -39,7 +85,8 @@
 }
 
 .intro h1 {
-  max-width: 320px;
+  margin: 0;
+  max-width: 540px;
   font-size: 40px;
   font-weight: 600;
   line-height: 48px;
@@ -49,48 +96,48 @@
 }
 
 .intro p {
-  max-width: 440px;
+  margin: 0;
+  max-width: 640px;
   font-size: 18px;
   line-height: 32px;
   text-wrap: balance;
   color: var(--text-secondary);
 }
 
-.intro a {
-  font-weight: 500;
-  color: var(--text-primary);
-}
-
 .ctas {
   display: flex;
   flex-direction: row;
-  width: 100%;
-  max-width: 440px;
+  width: auto;
+  max-width: none;
   gap: 16px;
   font-size: 14px;
+  flex-wrap: wrap;
 }
 
-.ctas a {
+.ctas a,
+.navigationMenu a {
   display: flex;
   justify-content: center;
   align-items: center;
   height: 40px;
   padding: 0 16px;
-  border-radius: 128px;
+  border-radius: 10px;
   border: 1px solid transparent;
   transition: 0.2s;
   cursor: pointer;
   width: fit-content;
   font-weight: 500;
+  text-decoration: none;
 }
 
 a.primary {
-  background: var(--text-primary);
-  color: var(--background);
-  gap: 8px;
+  background: var(--accent);
+  color: #fff;
 }
 
 a.secondary {
+  color: var(--text-primary);
+  background: var(--foreground);
   border-color: var(--button-secondary-border);
 }
 
@@ -108,8 +155,26 @@ a.secondary {
 }
 
 @media (max-width: 600px) {
+  .companyHeaderInner {
+    padding: 12px;
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .navigationMenu {
+    width: 100%;
+  }
+
   .main {
-    padding: 48px 24px;
+    margin: 18px 12px 24px;
+    width: auto;
+    max-width: none;
+    padding: 40px 24px;
+    gap: 40px;
+  }
+
+  .brand {
+    font-size: 30px;
   }
 
   .intro {
@@ -124,19 +189,34 @@ a.secondary {
 }
 
 @media (prefers-color-scheme: dark) {
-  .logo {
-    filter: invert();
-  }
-
   .page {
-    --background: #000;
-    --foreground: #000;
+    --background: rgb(245 250 255);
+    --foreground: var(--site-sub-element-bg, rgb(255 255 255));
+    --main-element: var(--site-main-element-bg, rgb(255 235 196));
+    --accent: #4f8dff;
 
-    --text-primary: #ededed;
-    --text-secondary: #999;
+    --text-primary: #10203b;
+    --text-secondary: #44546f;
 
-    --button-primary-hover: #ccc;
+    --button-primary-hover: #3c74dd;
     --button-secondary-hover: #1a1a1a;
-    --button-secondary-border: #1a1a1a;
+    --button-secondary-border: var(--site-sub-border, rgb(218 228 240));
+    --main-border: var(--site-border, rgb(214 195 156));
   }
+
+  .main {
+    border-color: var(--button-secondary-border);
+    box-shadow: 0 20px 40px rgb(18 40 75 / 8%);
+  }
+
+  a.secondary {
+    background: var(--foreground);
+    color: var(--text-primary);
+  }
+}
+
+.note {
+  margin: 0;
+  font-size: 14px;
+  color: var(--text-secondary);
 }

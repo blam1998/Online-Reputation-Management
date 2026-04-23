@@ -1,14 +1,5 @@
 .page {
-  --background: rgb(245 250 255);
-  --foreground: var(--site-sub-element-bg, rgb(255 255 255));
-  --main-element: var(--site-main-element-bg, rgb(255 235 196));
-  --text-primary: #10203b;
-  --text-secondary: #44546f;
-  --accent: #0e4ac6;
-  --button-primary-hover: #0a3793;
   --button-secondary-hover: #f2f2f2;
-  --button-secondary-border: var(--site-sub-border, rgb(218 228 240));
-  --main-border: var(--site-border, rgb(214 195 156));
 
   display: flex;
   flex: 1;
@@ -16,13 +7,13 @@
   align-items: stretch;
   justify-content: flex-start;
   font-family: var(--font-geist-sans);
-  background-color: var(--background);
+  background-color: var(--site-surface-page);
 }
 
 .companyHeader {
   width: 100%;
-  background: var(--main-element);
-  border-bottom: 1px solid var(--main-border);
+  background: var(--site-surface-secondary);
+  border-bottom: 1px solid var(--site-border-primary);
 }
 
 .companyHeaderInner {
@@ -53,10 +44,10 @@
   align-items: flex-start;
   justify-content: flex-start;
   gap: 72px;
-  background-color: var(--foreground);
+  background-color: var(--site-surface-primary);
   margin: 32px auto;
   padding: 56px 60px;
-  border: 1px solid var(--button-secondary-border);
+  border: 1px solid var(--site-border-secondary);
   box-shadow: 0 20px 40px rgb(18 40 75 / 8%);
 }
 
@@ -64,7 +55,7 @@
   font-size: 34px;
   font-weight: 700;
   letter-spacing: -1px;
-  color: var(--text-primary);
+  color: var(--site-text-primary);
 }
 
 .eyebrow {
@@ -73,7 +64,7 @@
   letter-spacing: 0.08em;
   text-transform: uppercase;
   font-weight: 600;
-  color: var(--accent);
+  color: var(--site-accent);
 }
 
 .intro {
@@ -92,7 +83,7 @@
   line-height: 48px;
   letter-spacing: -2.4px;
   text-wrap: balance;
-  color: var(--text-primary);
+  color: var(--site-text-primary);
 }
 
 .intro p {
@@ -101,7 +92,7 @@
   font-size: 18px;
   line-height: 32px;
   text-wrap: balance;
-  color: var(--text-secondary);
+  color: var(--site-text-secondary);
 }
 
 .ctas {
@@ -122,7 +113,7 @@
   height: 40px;
   padding: 0 16px;
   border-radius: 10px;
-  border: 1px solid transparent;
+  border: 1px solid var(--site-border-strong);
   transition: 0.2s;
   cursor: pointer;
   width: fit-content;
@@ -131,26 +122,30 @@
 }
 
 a.primary {
-  background: var(--accent);
-  color: #fff;
+  background: var(--site-accent);
+  color: var(--site-text-on-accent, rgb(255, 255, 255));
+}
+
+a.primary:active {
+  background: var(--site-accent-active);
 }
 
 a.secondary {
-  color: var(--text-primary);
-  background: var(--foreground);
-  border-color: var(--button-secondary-border);
+  color: var(--site-text-primary);
+  background: var(--site-surface-primary);
+  border-color: var(--site-border-secondary);
 }
 
 /* Enable hover only on non-touch devices */
 @media (hover: hover) and (pointer: fine) {
   a.primary:hover {
-    background: var(--button-primary-hover);
-    border-color: transparent;
+    background: var(--site-accent-hover);
+    border-color: var(--site-border-strong);
   }
 
   a.secondary:hover {
     background: var(--button-secondary-hover);
-    border-color: transparent;
+    border-color: var(--site-border-strong);
   }
 }
 
@@ -190,33 +185,12 @@ a.secondary {
 
 @media (prefers-color-scheme: dark) {
   .page {
-    --background: rgb(245 250 255);
-    --foreground: var(--site-sub-element-bg, rgb(255 255 255));
-    --main-element: var(--site-main-element-bg, rgb(255 235 196));
-    --accent: #4f8dff;
-
-    --text-primary: #10203b;
-    --text-secondary: #44546f;
-
-    --button-primary-hover: #3c74dd;
     --button-secondary-hover: #1a1a1a;
-    --button-secondary-border: var(--site-sub-border, rgb(218 228 240));
-    --main-border: var(--site-border, rgb(214 195 156));
-  }
-
-  .main {
-    border-color: var(--button-secondary-border);
-    box-shadow: 0 20px 40px rgb(18 40 75 / 8%);
-  }
-
-  a.secondary {
-    background: var(--foreground);
-    color: var(--text-primary);
   }
 }
 
 .note {
   margin: 0;
   font-size: 14px;
-  color: var(--text-secondary);
+  color: var(--site-text-secondary);
 }

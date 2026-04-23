@@ -17,13 +17,13 @@ interface SettingsMenuModalProps {
 
 const TRIGGER_STYLE: CSSProperties = {
   width: "100%",
-  margin: "5px",
+  margin: "0 5px",
   textAlign: "left",
-  backgroundColor: "var(--site-main-element-bg)",
-  border: "1px solid var(--site-border)",
+  backgroundColor: "var(--site-surface-secondary)",
+  border: "1px solid var(--site-border-secondary)",
   borderRadius: 0,
   padding: "10px 12px",
-  color: "#3e3222",
+  color: "var(--site-text-heading)",
   fontSize: "0.95rem",
   fontWeight: 700,
   cursor: "pointer",
@@ -31,14 +31,14 @@ const TRIGGER_STYLE: CSSProperties = {
 };
 
 const ITEM_STYLE: CSSProperties = {
-  backgroundColor: "var(--site-sub-element-bg)",
-  border: "1px solid var(--site-sub-border)",
+  backgroundColor: "var(--site-surface-secondary)",
+  border: "1px solid var(--site-border-secondary)",
   borderRadius: 8,
   padding: "10px 12px",
 };
 
 const ITEM_LINK_STYLE: CSSProperties = {
-  color: "#2b3950",
+  color: "var(--site-link)",
   textDecoration: "none",
   fontWeight: 700,
   display: "inline-block",
@@ -47,7 +47,7 @@ const ITEM_LINK_STYLE: CSSProperties = {
 };
 
 const ITEM_TEXT_STYLE: CSSProperties = {
-  color: "#2b3950",
+  color: "var(--site-text-primary)",
   fontWeight: 700,
   cursor: "pointer",
 };
@@ -57,7 +57,12 @@ export function SettingsMenuModal({ items }: SettingsMenuModalProps) {
 
   return (
     <>
-      <button type="button" style={TRIGGER_STYLE} onClick={() => setOpen(true)}>
+      <button
+        type="button"
+        style={TRIGGER_STYLE}
+        className="dashboard-menu-item dashboard-settings-trigger"
+        onClick={() => setOpen(true)}
+      >
         Settings
       </button>
 
@@ -76,14 +81,21 @@ export function SettingsMenuModal({ items }: SettingsMenuModalProps) {
       >
         <SpaceBetween size="s">
           {items.map((item) => (
-            <div key={item.label} style={ITEM_STYLE}>
+            <div key={item.label} style={ITEM_STYLE} className="dashboard-menu-item dashboard-settings-item">
               {item.href ? (
-                <Link href={item.href} style={ITEM_LINK_STYLE} onClick={() => setOpen(false)}>
+                <Link
+                  href={item.href}
+                  style={ITEM_LINK_STYLE}
+                  className="dashboard-menu-link"
+                  onClick={() => setOpen(false)}
+                >
                   {item.label}
                 </Link>
               ) : (
                 <SpaceBetween direction="horizontal" size="xs" alignItems="center">
-                  <span style={ITEM_TEXT_STYLE}>{item.label}</span>
+                  <span style={ITEM_TEXT_STYLE} className="dashboard-menu-label">
+                    {item.label}
+                  </span>
                   {item.isComingSoon ? <Badge color="grey">Soon</Badge> : null}
                 </SpaceBetween>
               )}

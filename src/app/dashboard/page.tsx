@@ -40,10 +40,10 @@ const ROLE_RANK: Record<CompanyRole, number> = {
 };
 
 const MENU_SUB_ITEM_STYLE: CSSProperties = {
-  backgroundColor: "var(--site-sub-element-bg)",
-  border: "1px solid var(--site-sub-border)",
+  backgroundColor: "var(--site-surface-secondary)",
+  border: "1px solid var(--site-border-secondary)",
   borderRadius: 0,
-  margin: "5px",
+  margin: "0 5px",
   padding: "10px 12px",
   boxShadow: "0 8px 14px rgba(80, 108, 138, 0.08)",
   cursor: "pointer",
@@ -53,7 +53,7 @@ const MENU_COLUMN_STYLE: CSSProperties = {
   display: "flex",
   flexDirection: "column",
   minHeight: "100%",
-  gap: 0,
+  gap: "6px",
 };
 
 const MENU_BOTTOM_STYLE: CSSProperties = {
@@ -61,20 +61,20 @@ const MENU_BOTTOM_STYLE: CSSProperties = {
 };
 
 const MENU_SIGN_OUT_WRAP_STYLE: CSSProperties = {
-  margin: "5px",
+  margin: "10px 5px",
 };
 
 const MENU_HEADER_PANEL_STYLE: CSSProperties = {
-  backgroundColor: "var(--site-main-element-bg)",
-  border: "1px solid var(--site-border)",
+  backgroundColor: "var(--site-surface-secondary)",
+  border: "1px solid var(--site-border-primary)",
   borderRadius: 0,
   padding: "12px 14px",
-  margin: "0 5px 5px",
+  margin: "20px 5px 10px",
 };
 
 const MENU_H2_STYLE: CSSProperties = {
   margin: 0,
-  color: "#3c2f1f",
+  color: "var(--site-text-heading)",
   fontSize: "1.95rem",
   fontWeight: 800,
   letterSpacing: "0.01em",
@@ -82,20 +82,19 @@ const MENU_H2_STYLE: CSSProperties = {
 
 const MENU_H3_STYLE: CSSProperties = {
   margin: 0,
-  color: "#664e29",
+  color: "var(--site-text-secondary)",
   fontSize: "1.15rem",
   fontWeight: 700,
 };
 
-const MENU_NAME_STYLE: CSSProperties = {
-  margin: "0 5px 5px",
-  color: "#3a2d1f",
-  fontSize: "clamp(1.7rem, 3vw, 2.15rem)",
-  fontWeight: 850,
+const MENU_EMPTY_DIVIDER_STYLE: CSSProperties = {
+  margin: "10px 5px",
+  borderTop: "1px solid var(--site-border-secondary)",
+  minHeight: "10px",
 };
 
 const MENU_LINK_STYLE: CSSProperties = {
-  color: "#2b3950",
+  color: "var(--site-link)",
   fontWeight: 700,
   fontSize: "0.95rem",
   textDecoration: "none",
@@ -105,37 +104,38 @@ const MENU_LINK_STYLE: CSSProperties = {
 };
 
 const MENU_TEXT_STYLE: CSSProperties = {
-  color: "#2b3950",
+  color: "var(--site-text-primary)",
   fontWeight: 700,
   fontSize: "0.95rem",
   cursor: "pointer",
 };
 
 const COMPANY_HEADER_PANEL_STYLE: CSSProperties = {
-  backgroundColor: "var(--site-main-element-bg)",
-  border: "1px solid var(--site-border)",
+  backgroundColor: "var(--site-surface-secondary)",
+  border: "1px solid var(--site-border-primary)",
   borderRadius: "12px",
   padding: "12px 14px",
 };
 
 const METRIC_CARD_STYLE: CSSProperties = {
-  backgroundColor: "var(--site-sub-element-bg)",
-  border: "1px solid var(--site-sub-border)",
+  backgroundColor: "var(--site-surface-primary)",
+  border: "1px solid var(--site-border-secondary)",
   borderRadius: "14px",
   padding: "14px 16px",
 };
 
 const METRIC_LABEL_STYLE: CSSProperties = {
-  color: "#3b4f69",
+  color: "var(--site-text-secondary)",
   fontSize: "0.85rem",
   fontWeight: 600,
 };
 
 const METRIC_VALUE_STYLE: CSSProperties = {
-  color: "#2c3951",
+  color: "var(--site-text-primary)",
 };
 
 const EMPLOYEE_MENU: MenuItem[] = [
+  { label: "Email templates", href: "/dashboard/templates" },
   { label: "My review", isComingSoon: true },
   { label: "Request review", isComingSoon: true },
   { label: "Company reviews", isComingSoon: true },
@@ -277,20 +277,22 @@ export default async function DashboardPage({ searchParams }: DashboardPageProps
 
   const navigation = (
     <div style={MENU_COLUMN_STYLE}>
-      <h1 style={MENU_NAME_STYLE}>{membership.name}</h1>
+      <div style={MENU_EMPTY_DIVIDER_STYLE} aria-hidden />
       <div style={MENU_HEADER_PANEL_STYLE}>
         <h2 style={MENU_H2_STYLE}>{menuPrimaryHeading}</h2>
         <h3 style={MENU_H3_STYLE}>{toRoleAccessHeading(membership.role as CompanyRole)}</h3>
       </div>
       {roleMenu.map((item) => (
-        <div key={`menu-${item.label}`} style={MENU_SUB_ITEM_STYLE}>
+        <div key={`menu-${item.label}`} style={MENU_SUB_ITEM_STYLE} className="dashboard-menu-item">
           {item.href ? (
-            <Link href={item.href} style={MENU_LINK_STYLE}>
+            <Link href={item.href} style={MENU_LINK_STYLE} className="dashboard-menu-link">
               {item.label}
             </Link>
           ) : (
             <SpaceBetween direction="horizontal" size="xs" alignItems="center">
-              <span style={MENU_TEXT_STYLE}>{item.label}</span>
+              <span style={MENU_TEXT_STYLE} className="dashboard-menu-label">
+                {item.label}
+              </span>
               {item.isComingSoon ? <Badge color="grey">Soon</Badge> : null}
             </SpaceBetween>
           )}

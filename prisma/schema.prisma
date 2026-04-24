@@ -15,6 +15,7 @@ model Company {
   ownerUserId          String
   members              Member[]
   invitations          Invitation[]
+  emailTemplates       EmailTemplate[]
   createdAt            DateTime     @default(now())
   updatedAt            DateTime     @updatedAt
 
@@ -57,6 +58,21 @@ model Invitation {
   @@index([companyId, email])
   @@index([companyId, status])
   @@index([expiresAt])
+}
+
+model EmailTemplate {
+  id              String   @id @default(cuid())
+  companyId       String
+  name            String
+  blocks          Json
+  footerRegion    Json
+  createdByUserId String
+  company         Company  @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  @@unique([companyId, name])
+  @@index([companyId, updatedAt])
 }
 
 enum CompanyRole {

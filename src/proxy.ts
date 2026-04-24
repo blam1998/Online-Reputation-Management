@@ -2,10 +2,7 @@ import { authkitProxy } from "@workos-inc/authkit-nextjs";
 import { NextFetchEvent, NextRequest } from "next/server";
 
 const authkit = authkitProxy({
-  middlewareAuth: {
-    enabled: true,
-    unauthenticatedPaths: ["/", "/invite/:path*", "/auth/callback"],
-  },
+  // Keep this to route users toward sign-up when they hit onboarding/invite flows.
   signUpPaths: ["/onboarding/company", "/invite/:path*"],
 });
 

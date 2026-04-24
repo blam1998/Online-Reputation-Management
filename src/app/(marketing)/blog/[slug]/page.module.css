@@ -1,0 +1,404 @@
+.page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.header {
+  width: 100%;
+  background: var(--site-surface-secondary);
+  border-bottom: 1px solid var(--site-border-primary);
+}
+
+.headerInner {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 12px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.brand {
+  font-size: 34px;
+  font-weight: 700;
+  letter-spacing: -1px;
+  color: var(--site-text-primary);
+  text-decoration: none;
+}
+
+.navigationMenu {
+  display: flex;
+  flex-direction: row;
+  gap: 12px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.primary,
+.secondary,
+.secondaryActive {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 40px;
+  padding: 0 16px;
+  border-radius: 10px;
+  border: 1px solid var(--site-border-strong);
+  transition: 0.2s;
+  width: fit-content;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.primary {
+  background: var(--site-accent);
+  color: var(--site-text-on-accent, rgb(255, 255, 255));
+}
+
+.secondary {
+  color: var(--site-text-primary);
+  background: var(--site-surface-primary);
+  border-color: var(--site-border-secondary);
+}
+
+.secondaryActive {
+  color: var(--site-accent);
+  background: rgb(237, 243, 255);
+  border-color: rgb(182, 199, 255);
+}
+
+.main {
+  width: 100%;
+  max-width: 980px;
+  margin: 24px auto 56px;
+  padding: 0 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.breadcrumbs {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-size: 14px;
+  color: var(--site-text-secondary);
+}
+
+.breadcrumbs a {
+  color: var(--site-link);
+  text-decoration: none;
+}
+
+.article,
+.footerPanel,
+.relatedCard {
+  background: var(--site-surface-primary);
+  border: 1px solid var(--site-border-secondary);
+  box-shadow: 0 20px 40px rgb(18 40 75 / 8%);
+  border-radius: 24px;
+}
+
+.article {
+  padding: 48px 56px;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.articleIntro {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.eyebrow {
+  margin: 0;
+  font-size: 14px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-weight: 600;
+  color: var(--site-accent);
+}
+
+.articleIntro h1 {
+  margin: 0;
+  font-size: 52px;
+  line-height: 0.98;
+  letter-spacing: -3px;
+  text-wrap: balance;
+}
+
+.description,
+.footerCopy p,
+.relatedHeader p,
+.relatedCard p {
+  margin: 0;
+  font-size: 18px;
+  line-height: 1.8;
+  color: var(--site-text-secondary);
+}
+
+.metaRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 18px;
+  color: var(--site-text-secondary);
+  font-size: 14px;
+}
+
+.tagRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.tag,
+.draftBadge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 30px;
+  padding: 0 12px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.tag {
+  color: rgb(45, 70, 119);
+  background: rgb(240, 246, 255);
+}
+
+.draftBadge {
+  color: rgb(110, 120, 145);
+  background: rgb(244, 245, 248);
+}
+
+.body {
+  color: var(--site-text-primary);
+}
+
+.body > :first-child {
+  margin-top: 0;
+}
+
+.body > :last-child {
+  margin-bottom: 0;
+}
+
+.body h2,
+.body h3 {
+  margin: 2.4rem 0 0.8rem;
+  color: var(--site-text-heading);
+  line-height: 1.15;
+}
+
+.body h2 {
+  font-size: 34px;
+  letter-spacing: -1.4px;
+}
+
+.body h3 {
+  font-size: 26px;
+  letter-spacing: -0.8px;
+}
+
+.body p,
+.body li,
+.body blockquote {
+  font-size: 18px;
+  line-height: 1.9;
+  color: var(--site-text-primary);
+}
+
+.body p,
+.body ul,
+.body ol,
+.body pre,
+.body blockquote {
+  margin: 0 0 1.25rem;
+}
+
+.body ul,
+.body ol {
+  padding-left: 1.4rem;
+}
+
+.body li + li {
+  margin-top: 0.5rem;
+}
+
+.body blockquote {
+  margin-left: 0;
+  padding: 18px 20px;
+  border-left: 4px solid var(--site-accent);
+  background: rgb(246, 249, 255);
+  border-radius: 0 18px 18px 0;
+}
+
+.body pre {
+  overflow-x: auto;
+  padding: 18px 20px;
+  background: rgb(13, 18, 32);
+  color: rgb(240, 245, 255);
+  border-radius: 18px;
+}
+
+.body code {
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 0.92em;
+}
+
+.body p code,
+.body li code,
+.footerCopy code {
+  padding: 0.18rem 0.4rem;
+  border-radius: 999px;
+  background: rgb(242, 246, 255);
+  color: rgb(44, 66, 116);
+}
+
+.body a,
+.breadcrumbs a,
+.readLink,
+.backLink {
+  color: var(--site-link);
+}
+
+.footerPanel {
+  padding: 28px 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+
+.footerCopy {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.footerCopy h2,
+.relatedHeader h2,
+.relatedCard h3 {
+  margin: 0;
+}
+
+.backLink,
+.readLink {
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.relatedSection {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.relatedHeader {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 0 4px;
+}
+
+.relatedGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.relatedCard {
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.relatedMeta {
+  font-size: 14px;
+  color: var(--site-text-secondary);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .primary:hover {
+    background: var(--site-accent-hover);
+    border-color: var(--site-border-strong);
+  }
+
+  .secondary:hover,
+  .secondaryActive:hover {
+    background: rgb(245, 247, 252);
+    border-color: var(--site-border-strong);
+  }
+
+  .backLink:hover,
+  .readLink:hover,
+  .breadcrumbs a:hover {
+    color: var(--site-accent-hover);
+  }
+}
+
+@media (max-width: 900px) {
+  .relatedGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .articleIntro h1 {
+    font-size: 42px;
+    letter-spacing: -2.2px;
+  }
+}
+
+@media (max-width: 600px) {
+  .headerInner {
+    padding: 12px;
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .brand {
+    font-size: 30px;
+  }
+
+  .main {
+    margin: 18px auto 40px;
+    padding: 0 12px;
+  }
+
+  .article,
+  .footerPanel,
+  .relatedCard {
+    border-radius: 20px;
+  }
+
+  .article {
+    padding: 32px 24px;
+  }
+
+  .articleIntro h1 {
+    font-size: 36px;
+    letter-spacing: -1.8px;
+  }
+
+  .body h2 {
+    font-size: 30px;
+  }
+
+  .body h3 {
+    font-size: 24px;
+  }
+
+  .footerPanel,
+  .relatedCard {
+    padding: 24px;
+  }
+}

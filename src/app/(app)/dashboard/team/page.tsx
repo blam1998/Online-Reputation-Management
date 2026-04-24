@@ -3,6 +3,7 @@ import { withAuth } from "@workos-inc/authkit-nextjs";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import type { CompanyRole } from "@/generated/prisma/enums";
+import { getRequiredDashboardContext } from "@/lib/app-session";
 import { createInvitationToken, getInvitePath } from "@/lib/invitations";
 import { prisma } from "@/lib/prisma";
 import { InviteEmployeeForm } from "./invite-employee-form";
@@ -80,20 +81,7 @@ async function inviteEmployee(formData: FormData) {
 }
 
 export default async function TeamPage() {
-  const { user } = await withAuth({ ensureSignedIn: true });
-  const membership = await prisma.member.findFirst({
-    where: {
-      userId: user.id,
-      status: "ACTIVE",
-    },
-    include: {
-      company: true,
-    },
-  });
-
-  if (!membership) {
-    redirect("/onboarding/company");
-  }
+  const { membership } = await getRequiredDashboardContext();
 
   const invitations = await prisma.invitation.findMany({
     where: {

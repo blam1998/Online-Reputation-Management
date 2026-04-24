@@ -4,7 +4,10 @@ import "@cloudscape-design/global-styles/index.css";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Corgi Reviews",
+  title: {
+    default: "Corgi Reviews",
+    template: "%s | Corgi Reviews",
+  },
   description:
     "B2B starter app with company onboarding, invite-only employee access, and protected dashboards.",
 };
